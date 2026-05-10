@@ -1,0 +1,12 @@
+{
+  "name": "collaborative-drawing-board",
+  "version": "1.0.0",
+  "description": "多人实时协同涂鸦画板",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.14.0"
+  }
+}

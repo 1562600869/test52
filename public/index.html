@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>多人协同涂鸦画板</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>多人协同涂鸦画板</h1>
+      <div id="user-info" class="user-info"></div>
+    </header>
+    
+    <div class="main-content">
+      <aside class="sidebar">
+        <div class="tool-section">
+          <h3>工具栏</h3>
+          
+          <div class="tool-group">
+            <label>工具</label>
+            <div class="tool-buttons">
+              <button id="tool-brush" class="tool-btn active" title="画笔">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M7 14c-1.66 0-3 1.34-3 3 0 1.31-1.16 2-2 2 .92 1.22 2.49 2 4 2 2.21 0 4-1.79 4-4 0-1.66-1.34-3-3-3zm13.71-9.37l-1.34-1.34a.996.996 0 00-1.41 0L9 12.25 11.75 15l8.96-8.96a.996.996 0 000-1.41z"/>
+                </svg>
+              </button>
+              <button id="tool-eraser" class="tool-btn" title="橡皮擦">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M16.24 3.56l4.95 4.94c.78.79.78 2.05 0 2.84L12 20.53a4.008 4.008 0 01-5.66 0L2.81 17c-.78-.79-.78-2.05 0-2.84l10.6-10.6c.79-.78 2.05-.78 2.83 0zm-1.41 1.42L6.93 12.88l4.24 4.24 7.9-7.9-4.24-4.16z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          
+          <div class="tool-group">
+            <label>颜色</label>
+            <input type="color" id="color-picker" value="#000000">
+          </div>
+          
+          <div class="tool-group">
+            <label>画笔粗细: <span id="stroke-size-value">5</span>px</label>
+            <input type="range" id="stroke-size" min="1" max="50" value="5">
+          </div>
+          
+          <div class="tool-group">
+            <button id="btn-clear" class="action-btn btn-danger">清空画布</button>
+          </div>
+          
+          <div class="tool-group">
+            <button id="btn-export" class="action-btn btn-primary">导出 PNG</button>
+          </div>
+        </div>
+        
+        <div class="users-section">
+          <h3>在线用户 (<span id="user-count">0</span>)</h3>
+          <div id="users-list" class="users-list"></div>
+        </div>
+      </aside>
+      
+      <main class="canvas-container">
+        <div id="canvas-wrapper"></div>
+      </main>
+    </div>
+  </div>
+  
+  <div id="clear-modal" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="clear-modal-title">确认清空画布？</h3>
+      <p id="clear-modal-message">此操作需要所有在线用户确认。</p>
+      <div id="clear-vote-status" class="vote-status hidden">
+        已确认: <span id="confirmed-count">1</span> / <span id="total-users">1</span>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-confirm-clear" class="action-btn btn-danger">确认清空</button>
+        <button id="btn-cancel-clear" class="action-btn btn-secondary">取消</button>
+      </div>
+    </div>
+  </div>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+  <script src="sketch.js"></script>
+</body>
+</html>
